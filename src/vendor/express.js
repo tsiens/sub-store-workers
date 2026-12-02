@@ -59,7 +59,7 @@ export default function express({ substore: $ }) {
     app.start = () => {};
 
     /** 处理请求 */
-    app.handleRequest = async (request) => {
+    app.handleRequest = async (request, { shareToken } = {}) => {
         // CORS 预检已在 index.js 外层处理，此处直接进入路由
 
         const url = new URL(request.url);
@@ -105,6 +105,8 @@ export default function express({ substore: $ }) {
             headers,
             body,
             _parsedUrl: { pathname: path },
+            // 仅由 Workers 入口传入，不从客户端请求头或查询参数读取。
+            subStoreShareToken: shareToken,
         };
 
         // 构建 res 对象
